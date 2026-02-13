@@ -1,26 +1,36 @@
-# Project Name
-<!-- Run /setup to configure this project. Placeholder sections waste context tokens. -->
+# PDF Processing Quickstart
 
-> **One-line description of what this project does and who it serves.**
+> **A Red Hat Quickstart demonstrating PDF upload, OCR text extraction, and review workflows using Python and FastAPI.**
 
 ## Project Context
-<!-- Run /setup to configure. -->
 
 | Attribute | Value |
 |-----------|-------|
-| Maturity | |
-| Domain | |
-| Primary Users | |
-| Compliance | |
+| Maturity | Proof-of-Concept |
+| Domain | Document processing |
+| Primary Users | Red Hat developers and customers exploring PDF processing patterns |
+| Compliance | Red Hat AI Policy |
 
 ## Goals
-<!-- Run /setup to configure. -->
+
+1. Demonstrate PDF upload via a REST API built with FastAPI
+2. Extract text from uploaded PDFs using OCR (Tesseract)
+3. Provide a review workflow for inspecting and validating OCR results
+4. Serve as a reusable quickstart template deployable to OpenShift
 
 ## Non-Goals
-<!-- Run /setup to configure. -->
+
+- Production-grade high-availability deployment (future scope)
+- Support for document formats beyond PDF
+- Machine learning model training or fine-tuning
+- User authentication or multi-tenancy
 
 ## Constraints
-<!-- Run /setup to configure. -->
+
+- Python 3.11+ with FastAPI as the sole backend framework
+- OCR via Tesseract (open-source, Fedora-packaged)
+- Local dev first; OpenShift deployment is a future target
+- All dependencies must use Fedora-allowed licenses
 
 ## Stakeholder Preferences
 <!-- Accumulates over time as agents learn from interactions. Run /setup for initial values. -->
@@ -30,7 +40,17 @@
 
 ## Maturity Expectations
 
-Maturity level governs **implementation quality**, not **workflow phases**. A PoC still follows the full plan-review-build-verify sequence when SDD criteria are met. See `.claude/rules/maturity-expectations.md` for the full matrix.
+This project is at **Proof-of-Concept** maturity. Quality expectations:
+
+- **Testing:** Smoke tests only
+- **Error handling:** Console output is fine
+- **Security:** Don't store real secrets
+- **Documentation:** README with setup steps
+- **Performance:** Ignore unless broken
+- **Code review:** Optional
+- **Infrastructure:** Local dev only
+
+See `.claude/rules/maturity-expectations.md` for the full reference.
 
 ## Red Hat AI Compliance
 
@@ -46,7 +66,17 @@ All AI-assisted work in this project must comply with Red Hat's internal AI poli
 See `docs/ai-compliance-checklist.md` for the developer quick-reference checklist.
 
 ## Key Decisions
-<!-- Run /setup to configure. -->
+
+- **Language:** Python 3.11+
+- **Framework:** FastAPI
+- **OCR Engine:** Tesseract (via pytesseract)
+- **PDF Handling:** pdf2image + Pillow for PDF-to-image conversion
+- **Data Validation:** Pydantic v2
+- **Package Manager:** uv
+- **Testing:** pytest
+- **Linting:** Ruff
+- **Container:** Podman / Docker
+- **Deployment Target:** OpenShift (future), local dev (now)
 
 ---
 
@@ -90,7 +120,7 @@ This project uses a multi-agent system with specialized Claude Code agents. The 
 ### Always-loaded rules (all sessions)
 
 @.claude/rules/ai-compliance.md
-@.claude/rules/code-style.md
+@.claude/rules/python-style.md
 @.claude/rules/git-workflow.md
 @.claude/rules/testing.md
 @.claude/rules/security.md
@@ -100,13 +130,20 @@ This project uses a multi-agent system with specialized Claude Code agents. The 
 ### Path-scoped rules (load automatically when editing matching files)
 
 <!-- These rules are NOT @-imported to reduce context pressure on orchestrator sessions. -->
-<!-- They load automatically via path-scoping when agents work on files in packages/. -->
+<!-- They load automatically via path-scoping when agents work on files in src/. -->
 <!-- See each rule file's frontmatter for its path scope. -->
-<!-- - .claude/rules/error-handling.md      → packages/api/**, packages/db/** -->
-<!-- - .claude/rules/observability.md       → packages/api/**, packages/db/** -->
-<!-- - .claude/rules/api-conventions.md     → packages/api/** -->
-<!-- - .claude/rules/architecture.md        → packages/** -->
+<!-- - .claude/rules/error-handling.md      → src/app/** -->
+<!-- - .claude/rules/observability.md       → src/app/** -->
+<!-- - .claude/rules/api-conventions.md     → src/app/api/** -->
+<!-- - .claude/rules/architecture.md        → src/** -->
 <!-- - .claude/rules/maturity-expectations.md (no path scope — loaded on demand) -->
 
 ## Project Commands
-<!-- Run /setup to configure. -->
+
+```bash
+uv sync                         # Install all dependencies
+uv run pytest                   # Run tests
+uv run ruff check src/          # Lint
+uv run ruff format --check src/ # Format check
+uv run uvicorn app.main:app --reload  # Run dev server
+```

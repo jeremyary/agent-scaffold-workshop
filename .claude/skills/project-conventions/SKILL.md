@@ -9,52 +9,44 @@ Customize the sections below to match your project. All agents reference these c
 
 ## Technology Stack
 
-<!-- Update these to match your project. The defaults below reflect a typical full-stack setup. -->
-
 | Layer | Technology | Version |
 |-------|-----------|---------|
-| Backend Language | Python | 3.11+ |
-| Backend Framework | FastAPI | — |
-| Frontend Language | TypeScript | 5.x |
-| Frontend Framework | React | 19.x |
-| Frontend Build | Vite | 6.x |
-| Frontend Routing | TanStack Router | — |
-| Frontend State | TanStack Query | — |
-| Frontend Styling | Tailwind CSS + shadcn/ui | — |
-| Database | PostgreSQL | — |
-| ORM | SQLAlchemy 2.0 (async) | — |
-| Migrations | Alembic | — |
-| Backend Testing | pytest | — |
-| Frontend Testing | Vitest + React Testing Library | — |
-| E2E Testing | Playwright | — |
-| Backend Package Manager | uv | — |
-| Frontend Package Manager | pnpm | — |
-| Build System | Turborepo | — |
-| CI/CD | GitHub Actions | — |
+| Language | Python | 3.11+ |
+| Framework | FastAPI | latest |
+| OCR Engine | Tesseract (pytesseract) | latest |
+| PDF Processing | pdf2image + Pillow | latest |
+| Data Validation | Pydantic | 2.x |
+| Testing | pytest | latest |
+| Linting / Formatting | Ruff | latest |
+| Package Manager | uv | latest |
 | Container | Podman / Docker | — |
-| Cloud | OpenShift / Kubernetes | — |
+| Deployment | OpenShift / Kubernetes | — |
 
 ## Project Structure
 
-<!-- Update to match your project's directory layout. The default below is a Turborepo monorepo. -->
-
 ```
-project/
-├── packages/
-│   ├── ui/                   # React frontend (pnpm)
-│   ├── api/                  # FastAPI backend (uv/Python)
-│   ├── db/                   # Database models & migrations (uv/Python)
-│   └── configs/              # Shared ESLint, Prettier, Ruff configs
+pdf-processing-quickstart/
+├── src/
+│   └── app/
+│       ├── __init__.py
+│       ├── main.py              # FastAPI application entry point
+│       ├── config.py            # Application configuration
+│       ├── api/
+│       │   └── routes/          # API route handlers
+│       ├── models/              # Pydantic request/response models
+│       └── services/            # Business logic (OCR, PDF processing)
+├── tests/
+│   ├── unit/
+│   └── integration/
+├── uploads/                     # Uploaded PDF storage (gitignored)
 ├── deploy/
-│   └── helm/                 # Helm charts for OpenShift/Kubernetes
-├── plans/                    # SDD planning artifacts (product plan, architecture, requirements)
-│   └── reviews/              # Agent review documents
+│   └── openshift/               # OpenShift deployment manifests
+├── plans/                       # SDD planning artifacts
+│   └── reviews/                 # Agent review documents
 ├── docs/
-│   ├── api/                  # API documentation
-│   └── sre/                  # SLOs, runbooks, incident reviews
-├── compose.yml               # Local development with containers
-├── turbo.json                # Turborepo pipeline configuration
-└── Makefile                  # Common development commands
+├── pyproject.toml
+├── Makefile
+└── Containerfile                # Container build file
 ```
 
 ## Planning Artifacts (SDD Workflow)
@@ -86,40 +78,18 @@ plans/reviews/technical-design-phase-1-review-orchestrator.md
 
 ## Environment Configuration
 
-<!-- List required environment variables -->
-
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `APP_ENV` | Yes | `development`, `staging`, `production` |
+| `APP_ENV` | No | `development`, `staging`, `production` (default: `development`) |
 | `PORT` | No | Server port (default: 8000) |
-| `DATABASE_URL` | Yes | Database connection string |
+| `UPLOAD_DIR` | No | Directory for uploaded PDFs (default: `./uploads`) |
 | `LOG_LEVEL` | No | Logging level (default: `info`) |
-| `SECRET_KEY` | Yes | Application secret key |
-| `CORS_ORIGINS` | No | Allowed CORS origins (default: `http://localhost:5173`) |
-
-## Inter-Package Dependencies
-
-<!-- Customize for your project's package dependency graph. -->
-
-```
-ui ──────► api (HTTP)
-           │
-           ▼
-          db (Python import)
-```
-
-- The `ui` package calls the `api` via HTTP (configured via environment variable)
-- The `api` package imports models from `db` as a Python dependency
-- The `db` package is standalone and manages database connections/models
 
 ## Cross-References
 
 Detailed conventions are defined in the rules files — do not duplicate here:
 
-- **Naming:** `code-style.md`
+- **Naming:** `python-style.md`
 - **Error handling:** `error-handling.md`
 - **Git workflow:** `git-workflow.md`
 - **API design:** `api-conventions.md`
-- **Frontend patterns:** `ui-development.md` (path-scoped to `packages/ui/`)
-- **Database patterns:** `database-development.md` (path-scoped to `packages/db/`)
-- **Backend patterns:** `api-development.md` (path-scoped to `packages/api/`)

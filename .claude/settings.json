@@ -17,6 +17,11 @@
       "WebFetch(domain:swagger.io)",
       "WebFetch(domain:openapis.org)",
 
+      "WebFetch(domain:fastapi.tiangolo.com)",
+      "WebFetch(domain:docs.pydantic.dev)",
+      "WebFetch(domain:docs.python.org)",
+      "WebFetch(domain:tesseract-ocr.github.io)",
+
       "WebFetch(domain:*.owasp.org)",
       "WebFetch(domain:owasp.org)",
       "WebFetch(domain:nvd.nist.gov)",
